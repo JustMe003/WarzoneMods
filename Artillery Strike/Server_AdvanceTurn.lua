@@ -25,6 +25,9 @@ end
 
 
 function artilleryStrike(game, addNewOrder, artillery, terrID, from, per)
+	if game.ServerGame.LatestTurnStanding.Territories[from].OwnerPlayerID == WL.PlayerID.Neutral then
+		return;
+	end
 	if artillery == "Cannon" then
 		local mod = WL.TerritoryModification.Create(terrID);
 		local armies = getNumArmies(game, terrID);
