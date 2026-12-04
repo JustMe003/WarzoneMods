@@ -16,7 +16,7 @@ function Server_AdvanceTurn_Start(game, addNewOrder)
     -- local event = WL.GameOrderEvent.Create(WL.PlayerID.Neutral, "Vision!", nil, {});
     -- event.FogModsOpt = {fogMod};
     -- addNewOrder(event);
-    addNewOrder(WL.GameOrderEvent.Create(WL.PlayerID.Neutral, "Graphics!", {}, {}, {}))
+    addNewOrder(WL.GameOrderEvent.Create(WL.PlayerID.Neutral, "Graphics!", nil, {}, {}))
 end
 
 function Server_AdvanceTurn_Order(game, order, orderResult, skipThisOrder, addNewOrder)
