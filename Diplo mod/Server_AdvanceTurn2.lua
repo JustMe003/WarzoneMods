@@ -144,7 +144,7 @@ function playDiploCards(game, addNewOrder)
 	for _, v in pairs(a) do
 		local instances = {};
 		for i = count, #a do
-			if Mod.PublicGameData.Relations[v][a[i]] ~= "AtWar" and not sameTeam(game.ServerGame.Game.PlayingPlayers[a[i]], game.ServerGame.Game.PlayingPlayers[v]) then
+			if Mod.PublicGameData.Relations[v][a[i]] ~= "AtWar" and not sameTeam(game.ServerGame.Game.Players[a[i]], game.ServerGame.Game.Players[v]) then
 				table.insert(instances, WL.NoParameterCardInstance.Create(WL.CardID.Diplomacy));
 			end
 		end
@@ -152,7 +152,7 @@ function playDiploCards(game, addNewOrder)
 			addNewOrder(WL.GameOrderReceiveCard.Create(v, instances));
 			local count2 = 1;
 			for i = count, #a do
-				if Mod.PublicGameData.Relations[v][a[i]] ~= "AtWar" and not sameTeam(game.ServerGame.Game.PlayingPlayers[a[i]], game.ServerGame.Game.PlayingPlayers[v]) then
+				if Mod.PublicGameData.Relations[v][a[i]] ~= "AtWar" and not sameTeam(game.ServerGame.Game.Players[a[i]], game.ServerGame.Game.Players[v]) then
 					addNewOrder(WL.GameOrderPlayCardDiplomacy.Create(instances[count2].ID, v, v, a[i]));
 					count2 = count2 + 1;
 				end
